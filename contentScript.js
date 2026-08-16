@@ -17,8 +17,12 @@ w.add(h);y&&h.includes(y)&&x.add(h)});g.email=0<x.size?x:w;return g}}catch(v){co
 window.addEventListener("message",async function(a){if(a.data&&"search"===a.data.type&&a.data.data){a=JSON.parse(a.data.data.replace('/*""*/',""));results=JSON.parse(a.d.slice(5));feed=results[64];a=[];for(let g=0;g<feed.length;++g)try{var e=feed[g][feed[g].length-1],f=e[11]||"";if(!f)continue;let k="";try{k=e[7][0]}catch(b){}let m="";try{m=e[178][0][0]}catch(b){}let t="";try{t=e[4][8]}catch(b){}let p="";try{p=e[4][7]}catch(b){}let u="";try{u=e[13].join(";")}catch(b){}let w="";try{w=e[78]}catch(b){}let x=
 "";try{x=e[37][0][0][29][1]}catch(b){}let A=(e[2]||[]).join(","),y="",v="";try{y=e[9][2],v=e[9][3]}catch(b){}let h=[];var d={};try{const b=e[34][1],q=new Date;for(var l=0;l<b.length;l++){const n=b[l][0],z=b[l][1].join(", "),B=(q.getDay()+l)%7;h.push({day:n,hours:z,weekDay:B});d[n]||(d[n]={});d[n][B]||(d[n][B]=0);d[n][B]++}}catch(b){}l={};for(const b in d){let q=0,n=null;for(const z in d[b])d[b][z]>q&&(q=d[b][z],n=parseInt(z));null!==n&&(l[b]=n)}for(d=0;d<h.length;d++){const b=h[d];void 0!==l[b.day]&&
 (b.weekDay=l[b.day])}h.sort((b,q)=>b.weekDay-q.weekDay);d={};for(const b of h)d[`${b.weekDay}_${b.day}`]=b.hours;leads_lnglat.has(w)||(leads_lnglat.add(w),a.push({name:f,phone:m,website:k,address:A,email:"",placeID:w,cID:x,category:u,reviewCount:t,averageRating:p,latitude:y,longitude:v,...d}))}catch(k){console.warn("Error processing item:",k)}e=a.map(async g=>{try{if(g.website&&collect_email){const k=await extractemail(g.website,g.name,!0);if(k)for(const m in k)g[m]=[...k[m]].join()}}catch(k){console.warn("collect email error: ",
-g)}return g});e=await Promise.all(e);for(f=0;f<e.length;++f)leads.push(e[f]);console.log(leads);document.getElementById("extension_gms_download_btn").innerText=`Export Leads (${leads.length})`;document.getElementById("extension_gms_leads_info").innerHTML=`Leads: ${leads.length}`async function sendLeadsToN8N(leads) {
-  const WEBHOOK_URL = "https://n8n.miladyandco.com/webhook/prospect-milady";
+g)}return g});e=await Promise.all(e);for(f=0;f<e.length;++f)leads.push(e[f]);console.log(leads);document.getElementById("extension_gms_download_btn").innerText=`Export Leads (${leads.length})`;document.getElementById("extension_gms_leads_info").innerHTML=`Leads: ${leads.length}`;
+}}
+);
+
+async function sendLeadsToN8N(leads) {
+  const WEBHOOK_URL = "https://n8n.miladyandco.com/webhook/prospect-milady-v2-20260815-091800";
 
   let success = 0;
   let errors = 0;
@@ -79,5 +83,4 @@ function extractCountry(address) {
     return parts[parts.length - 1].trim();
   }
   return "";
-}}}
-);
+}
